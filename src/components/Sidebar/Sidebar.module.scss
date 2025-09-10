@@ -1,0 +1,56 @@
+.backdrop {
+	position: fixed;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.28);
+	opacity: 0;
+	pointer-events: none;
+	transition: 0.2s opacity;
+	z-index: 30;
+}
+.backdrop[data-open='true'] {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.panel {
+	position: fixed;
+	inset: 0;
+	margin: 0 auto;
+	background: #fff;
+	transform: translateX(100%);
+	transition: 0.25s transform;
+	will-change: transform;
+	z-index: 31;
+	padding: 20px;
+	box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12);
+}
+.panel[data-open='true'] {
+	transform: translateX(0);
+}
+
+.close {
+	position: absolute;
+	top: 16px;
+	left: 340px;
+	font-size: 40px;
+	display: grid;
+	place-items: center;
+	background: transparent;
+	border: 0;
+	padding: 0;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+	z-index: 1;
+}
+
+.menu {
+	margin: 145px 0 0;
+	display: flex;
+	flex-direction: column;
+	gap: 28px;
+}
+.item {
+	font-weight: 800;
+	letter-spacing: 0.12em;
+	font-size: 20px;
+}

@@ -1,0 +1,35 @@
+.wrap {
+	max-width: 360px;
+	margin: 0 auto;
+	padding: 16px 12px 24px;
+	color: #4b5563;
+	background: #fff;
+}
+
+.links {
+	display: grid;
+	grid-auto-flow: column;
+	justify-content: space-between;
+	gap: 12px;
+	font-size: 14px;
+	margin-bottom: 16px;
+}
+
+.powered {
+	text-align: center;
+	font-size: 13px;
+	margin: 8px 0 10px;
+}
+
+.logo {
+	width: 84px;
+	height: 25px;
+	margin: 0 auto 12px;
+	display: block;
+}
+
+.copy {
+	text-align: center;
+	font-size: 12px;
+	color: #6b7280;
+}

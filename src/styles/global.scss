@@ -1,0 +1,22 @@
+:root {
+	--accent: #0b66ff;
+	--ink: #111;
+	--muted: #708090;
+}
+* {
+	box-sizing: border-box;
+}
+html,
+body,
+#root {
+	height: 100%;
+}
+body {
+	margin: 0;
+	font: 14px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Arial;
+	color: var(--ink);
+}
+a {
+	color: inherit;
+	text-decoration: none;
+}
