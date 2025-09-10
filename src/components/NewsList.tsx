@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useAppDispatch, useAppSelector } from '../app/store'
-import { fetchMonth } from '../features/news/newsSlice'
+import { fetchMonth, prependNew } from '../features/news/newsSlice'
 import { selectByDay } from '../features/news/selectors'
 import { useIntersection } from '../hooks/useIntersection'
 import DateSeparator from './DateSeparator/DateSeparator'
@@ -45,6 +45,27 @@ const NewsList = () => {
 
 	// Sentinel для бесконечного скролла
 	const sentinelRef = useIntersection(loadMore)
+
+	useEffect(() => {
+		const id = setInterval(async () => {
+			const now = new Date()
+			const year = now.getUTCFullYear()
+			const month = now.getUTCMonth() + 1
+
+			// тянем текущий месяц
+			const action = await dispatch(fetchMonth({ year: year, month: month }))
+
+			// если ок — добавляем свежие в начало
+			if (fetchMonth.fulfilled.match(action)) {
+				const fresh = action.payload.docs
+					.slice()
+					.sort((a, b) => +new Date(b.pub_date) - +new Date(a.pub_date))
+				dispatch(prependNew(fresh.slice(0, 30))) // хватит верхушки; дубли отфильтруются в редьюсере
+			}
+		}, 30_000)
+
+		return () => clearInterval(id)
+	}, [dispatch])
 
 	// рендер блоков новостей, сгруппированных по дням
 	const content = useMemo(
